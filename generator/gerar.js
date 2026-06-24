@@ -44,6 +44,24 @@ function limparDist() {
   fs.mkdirSync(path.join(DIST, "assets"), { recursive: true });
 }
 
+// copia recursivamente public/ (logo, fotos) para dist/
+function copiarPublic() {
+  const PUBLIC = path.join(ROOT, "public");
+  if (!fs.existsSync(PUBLIC)) return 0;
+  let n = 0;
+  const walk = (src, dest) => {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+      const s = path.join(src, entry.name);
+      const d = path.join(dest, entry.name);
+      if (entry.isDirectory()) walk(s, d);
+      else { fs.copyFileSync(s, d); n++; }
+    }
+  };
+  walk(PUBLIC, DIST);
+  return n;
+}
+
 // --------- interlinking ----------
 // Para cada página: 3 do mesmo serviço em outros locais + 3 de outros serviços no mesmo local
 function relacionadosDe(servico, local, rng) {
@@ -66,6 +84,9 @@ function gerar() {
   console.log(`\n=== Gerador SEO — ${negocio.nome} ===`);
   console.log(PILOTO ? ">> MODO PILOTO" : ">> MODO COMPLETO");
   limparDist();
+
+  // copia assets estáticos (logo + fotos) de public/ para dist/
+  const nAssets = copiarPublic();
 
   // CSS
   fs.writeFileSync(path.join(DIST, "assets/style.css"), gerarCss(negocio.cor));
@@ -121,7 +142,8 @@ function gerar() {
   );
 
   // RESUMO
-  console.log(`\n[OK] Páginas de serviço geradas: ${count}`);
+  console.log(`\n[OK] Assets copiados de public/: ${nAssets}`);
+  console.log(`[OK] Páginas de serviço geradas: ${count}`);
   console.log(`[OK] + home + mapa-do-site + sitemap.xml + robots.txt`);
   console.log(`[OK] Total de URLs no sitemap: ${urlsSitemap.length}`);
   console.log(`[OK] Saída: ${path.relative(process.cwd(), DIST)}/\n`);

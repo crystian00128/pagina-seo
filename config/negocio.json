@@ -22,6 +22,7 @@
     "instagramUrl": "https://instagram.com/quorumengenharia"
   },
   "ctaPrincipal": "Solicitar orçamento pelo WhatsApp",
+  "ctaCurto": "Orçamento no WhatsApp",
   "ctaMensagemWhatsapp": "Olá! Vim pelo site e gostaria de solicitar um orçamento.",
   "atuacao": {
     "cidadePrincipal": "Goiânia",
@@ -32,11 +33,35 @@
   "dominio": "quorumengenharia.com.br",
   "url": "https://quorumengenharia.com.br",
   "anoFundacao": 2018,
+  "marca": {
+    "logoHorizontal": "/assets/logo-horizontal.png",
+    "logoMark": "/assets/logo-mark.png"
+  },
   "cor": {
-    "primaria": "#0a2540",
-    "secundaria": "#f59e0b",
-    "destaque": "#1e40af",
-    "texto": "#1f2937",
-    "fundoClaro": "#f8fafc"
-  }
+    "primaria": "#001830",
+    "secundaria": "#0a2a4a",
+    "destaque": "#2e6fe0",
+    "destaqueClaro": "#5b91f5",
+    "texto": "#13233b",
+    "textoSuave": "#51637b",
+    "fundoClaro": "#f4f7fc",
+    "borda": "#e2e9f3"
+  },
+  "imagens": {
+    "hero": "/assets/img/galpao-1.jpg",
+    "heroAlt": "/assets/img/casa-1.jpg",
+    "sobre": "/assets/img/casa-3.jpg",
+    "cta": "/assets/img/galpao-2.jpg"
+  },
+  "galeria": [
+    { "src": "/assets/img/casa-1.jpg", "titulo": "Construção residencial", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-1.jpg", "titulo": "Estrutura metálica", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/casa-4.jpg", "titulo": "Casa térrea 165m²", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-2.jpg", "titulo": "Cobertura metálica", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/showroom-1.jpg", "titulo": "Acabamento de interiores", "categoria": "Obra comercial" },
+    { "src": "/assets/img/casa-5.jpg", "titulo": "Obra em execução", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-3.jpg", "titulo": "Montagem de estrutura", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/showroom-2.jpg", "titulo": "Espaço comercial", "categoria": "Obra comercial" },
+    { "src": "/assets/img/casa-6.jpg", "titulo": "Projeto residencial entregue", "categoria": "Obra residencial" }
+  ]
 }

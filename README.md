@@ -106,3 +106,36 @@ A pasta `dist/` é HTML estático puro. Opções recomendadas:
 O Google penaliza páginas em massa de baixa qualidade ("doorway pages"). Este gerador
 foca em variação real de conteúdo, mas o sucesso depende de manter as páginas
 **genuinamente úteis** (dados locais verdadeiros, serviços reais). Use com responsabilidade.
+
+
+---
+
+## Atualização de design (v2) — identidade visual da Quorum
+
+O site foi reestilizado com base na skill **ui-ux-pro-max** e no boilerplate de
+SEO local, usando a identidade visual real da Quorum Engenharia:
+
+- **Paleta da marca** extraída da logo: preto `#000000` + azul-marinho `#001830`,
+  com azul de destaque `#2e6fe0` para links, ícones e CTAs.
+- **Logo oficial** no header (versão horizontal) e no favicon (símbolo).
+- **Hero com foto real de obra** + overlay em degradê na cor da marca.
+- **Ícones SVG de traço** (sem emoji — anti-pattern de UX), em `generator/lib/icons.js`.
+- **Galeria de obras reais** (fotos de casas, galpões e showroom) com hover zoom.
+- **Tipografia** Plus Jakarta Sans, **barra de estatísticas**, **timeline de processo**
+  e **scroll-reveal** respeitando `prefers-reduced-motion`.
+- **Acessibilidade**: contraste alto, alvos de toque de 46px+, `alt` e `aria-label`.
+
+### Onde ficam os assets
+
+```
+public/
+└── assets/
+    ├── logo-horizontal.png   # logo p/ header
+    ├── logo-mark.png         # símbolo p/ favicon / og
+    └── img/                  # fotos reais de obras (casa-*, galpao-*, showroom-*)
+```
+
+O gerador copia `public/` para `dist/` automaticamente a cada build, então as
+imagens entram no deploy junto com as páginas. Para trocar fotos ou logo, basta
+substituir os arquivos em `public/assets/` (mantendo os nomes) ou editar as
+referências em `config/negocio.json` (campos `marca`, `imagens` e `galeria`).
