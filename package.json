@@ -1,0 +1,12 @@
+{
+  "name": "quorum-seo",
+  "version": "1.0.0",
+  "description": "Gerador de site SEO programático para QUORUM ENGENHARIA",
+  "private": true,
+  "scripts": {
+    "build": "node generator/gerar.js",
+    "piloto": "node generator/gerar.js --piloto",
+    "preview": "node generator/servidor.js"
+  },
+  "license": "UNLICENSED"
+}

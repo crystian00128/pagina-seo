@@ -1,2 +1,108 @@
-# pagina-seo
-pagina 
+# Quorum SEO — Gerador de Site SEO Programático
+
+Gerador de site estático no estilo **SEO Programático** (mesma estratégia da plataforma Pagi):
+cruza **serviços × localidades** e produz centenas de páginas HTML otimizadas para o Google,
+cada uma com conteúdo único, Schema.org, interlinking e CTA de WhatsApp.
+
+Feito para a **QUORUM ENGENHARIA** (Goiânia/GO), mas 100% reaproveitável para qualquer outro
+cliente ou nicho — basta trocar os arquivos de dados.
+
+---
+
+## Como funciona
+
+```
+PÁGINAS = SERVIÇOS  ×  LOCALIDADES  (+ home + mapa do site)
+```
+
+Atualmente: **11 serviços × 28 localidades = 308 páginas** + home + mapa = **310 páginas**.
+
+Cada página gerada contém:
+- Title, meta description, H1 e canonical únicos
+- Schema.org: `GeneralContractor` + `FAQPage` + `BreadcrumbList` (JSON-LD)
+- Open Graph + geo tags (`geo.region`, `geo.placename`)
+- Conteúdo textual variado (motor de variação determinístico)
+- Lista de benefícios, aplicações, etapas de trabalho e FAQ
+- Interlinking automático (links para serviços/locais relacionados)
+- CTA de WhatsApp no topo, no meio e botão flutuante
+
+---
+
+## Estrutura do projeto
+
+```
+quorum-seo/
+├── config/
+│   └── negocio.json        # dados do negócio (nome, contato, cores, slogan)
+├── data/
+│   ├── servicos.json       # lista de serviços + blocos de conteúdo
+│   └── localidades.json    # bairros e cidades atendidas
+├── generator/
+│   ├── gerar.js            # orquestrador principal
+│   ├── servidor.js         # servidor de preview local
+│   └── lib/
+│       ├── random.js       # aleatoriedade determinística (seeded)
+│       ├── conteudo.js     # motor de geração de conteúdo  <-- plugar IA aqui
+│       ├── css.js          # estilos
+│       ├── template.js     # template da página de serviço
+│       └── home.js         # template da home e do mapa do site
+└── dist/                   # SAÍDA: site pronto para deploy (gerado)
+```
+
+---
+
+## Comandos
+
+```bash
+# Gerar o site completo
+npm run build           # ou: node generator/gerar.js
+
+# Gerar só um piloto (2 serviços × 5 locais) — útil para testar
+npm run piloto          # ou: node generator/gerar.js --piloto
+
+# Pré-visualizar localmente em http://localhost:8080
+npm run preview
+```
+
+A saída fica na pasta `dist/`, pronta para subir em qualquer hospedagem estática.
+
+---
+
+## Como editar / escalar
+
+- **Adicionar um serviço:** acrescente um objeto em `data/servicos.json`.
+- **Adicionar bairro/cidade:** acrescente um objeto em `data/localidades.json`.
+- **Trocar contato, cores ou textos:** edite `config/negocio.json`.
+- Rode `npm run build` novamente — o número de páginas escala automaticamente.
+
+> Dica: 11 serviços × 50 localidades já daria 550 páginas. O limite é o quanto
+> de conteúdo *genuinamente útil* você consegue manter por página.
+
+---
+
+## Plugar IA para conteúdo (próximo passo)
+
+O motor em `generator/lib/conteudo.js` foi feito para ser substituível por um LLM.
+A função `gerarConteudoPagina(servico, local, negocio)` retorna a estrutura de blocos.
+Basta trocar a geração interna por chamadas a uma API (OpenAI, Claude, Gemini),
+mantendo o mesmo formato de retorno. Recomenda-se **cachear** o conteúdo gerado
+(salvar em `data/cache/`) para não pagar API a cada build.
+
+---
+
+## Deploy (grátis)
+
+A pasta `dist/` é HTML estático puro. Opções recomendadas:
+
+- **Cloudflare Pages** / **Netlify** / **Vercel**: conecte o repositório,
+  defina o comando de build `npm run build` e o diretório de saída `dist`.
+- Aponte o domínio (`quorumengenharia.com.br`) para a hospedagem.
+- Cadastre o `sitemap.xml` no **Google Search Console** para acelerar a indexação.
+
+---
+
+## Aviso de SEO
+
+O Google penaliza páginas em massa de baixa qualidade ("doorway pages"). Este gerador
+foca em variação real de conteúdo, mas o sucesso depende de manter as páginas
+**genuinamente úteis** (dados locais verdadeiros, serviços reais). Use com responsabilidade.

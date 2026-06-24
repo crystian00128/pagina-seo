@@ -1,0 +1,123 @@
+[
+  {
+    "slug": "estruturas-metalicas",
+    "nome": "Estruturas Metálicas",
+    "keyword": "estruturas metálicas",
+    "categoria": "metalica",
+    "h1": "Estruturas Metálicas em {local}",
+    "intro": "Projeto e execução de estruturas metálicas em {local} com engenharia de precisão, segurança estrutural e prazos cumpridos.",
+    "subservicos": ["dimensionamento estrutural", "fabricação de perfis", "montagem em obra", "soldagem certificada", "tratamento anticorrosivo"],
+    "beneficios": ["rapidez de montagem", "alta resistência", "vãos livres maiores", "menor desperdício de material", "obra mais limpa e organizada"],
+    "aplicacoes": ["galpões", "mezaninos", "coberturas", "passarelas", "estruturas industriais"]
+  },
+  {
+    "slug": "coberturas-metalicas",
+    "nome": "Coberturas Metálicas",
+    "keyword": "coberturas metálicas",
+    "categoria": "metalica",
+    "h1": "Coberturas Metálicas em {local}",
+    "intro": "Fabricação e instalação de coberturas metálicas em {local} para residências, comércios e indústrias, com vedação eficiente e acabamento profissional.",
+    "subservicos": ["cobertura em telha termoacústica", "estrutura de telhado metálico", "calhas e rufos", "manutenção de coberturas", "telhado para galpão"],
+    "beneficios": ["proteção térmica e acústica", "leveza estrutural", "durabilidade", "instalação rápida", "baixa manutenção"],
+    "aplicacoes": ["telhados residenciais", "coberturas comerciais", "galpões", "áreas de estacionamento", "quadras"]
+  },
+  {
+    "slug": "mezaninos-metalicos",
+    "nome": "Mezaninos Metálicos",
+    "keyword": "mezaninos metálicos",
+    "categoria": "metalica",
+    "h1": "Mezaninos Metálicos em {local}",
+    "intro": "Execução de mezaninos metálicos em {local} para ampliar a área útil do seu espaço com segurança e aproveitamento inteligente do pé-direito.",
+    "subservicos": ["mezanino para estoque", "mezanino comercial", "mezanino industrial", "estrutura para piso elevado", "escadas metálicas"],
+    "beneficios": ["aumento de área útil", "aproveitamento de altura", "montagem sem grandes obras", "estrutura desmontável", "alta capacidade de carga"],
+    "aplicacoes": ["lojas", "depósitos", "indústrias", "escritórios", "galpões logísticos"]
+  },
+  {
+    "slug": "galpoes-comerciais-e-industriais",
+    "nome": "Galpões Comerciais e Industriais",
+    "keyword": "galpões comerciais e industriais",
+    "categoria": "metalica",
+    "h1": "Galpões Comerciais e Industriais em {local}",
+    "intro": "Construção de galpões comerciais e industriais em {local} em estrutura metálica, com engenharia completa do projeto à entrega.",
+    "subservicos": ["galpão pré-fabricado", "galpão logístico", "barracão industrial", "ampliação de galpão", "fechamento lateral"],
+    "beneficios": ["construção rápida", "grandes vãos livres", "custo previsível", "facilidade de ampliação", "estrutura robusta"],
+    "aplicacoes": ["centros de distribuição", "indústrias", "depósitos", "oficinas", "comércio atacadista"]
+  },
+  {
+    "slug": "execucao-de-obras",
+    "nome": "Execução de Obras",
+    "keyword": "execução de obras",
+    "categoria": "civil",
+    "h1": "Execução de Obras em {local}",
+    "intro": "Execução de obras em {local} com planejamento, gestão de equipe e controle de qualidade do início ao fim do projeto.",
+    "subservicos": ["gestão de obra", "fundações", "alvenaria estrutural", "acabamentos", "cronograma físico-financeiro"],
+    "beneficios": ["prazo cumprido", "controle de custos", "equipe qualificada", "acompanhamento técnico", "obra organizada"],
+    "aplicacoes": ["obras residenciais", "obras comerciais", "obras industriais", "reformas estruturais", "ampliações"]
+  },
+  {
+    "slug": "reformas",
+    "nome": "Reformas",
+    "keyword": "reformas",
+    "categoria": "civil",
+    "h1": "Reformas em {local}",
+    "intro": "Reformas residenciais e comerciais em {local} com planejamento detalhado, qualidade técnica e respeito ao prazo combinado.",
+    "subservicos": ["reforma residencial", "reforma comercial", "reforma de fachada", "modernização de ambientes", "reforma predial"],
+    "beneficios": ["valorização do imóvel", "menos transtorno", "orçamento transparente", "acabamento de qualidade", "prazo definido"],
+    "aplicacoes": ["casas", "apartamentos", "lojas", "escritórios", "prédios"]
+  },
+  {
+    "slug": "construcao-de-casas",
+    "nome": "Construção de Casas",
+    "keyword": "construção de casas",
+    "categoria": "civil",
+    "h1": "Construção de Casas em {local}",
+    "intro": "Construção de casas em {local} do projeto à entrega das chaves, com engenharia, planejamento e acabamento de alto padrão.",
+    "subservicos": ["casa do zero", "casa de alto padrão", "sobrados", "casas térreas", "regularização de obra"],
+    "beneficios": ["projeto personalizado", "qualidade construtiva", "transparência no custo", "acompanhamento de engenheiro", "entrega no prazo"],
+    "aplicacoes": ["residências térreas", "sobrados", "casas em condomínio", "casas de alto padrão", "moradias populares"]
+  },
+  {
+    "slug": "obras-residenciais",
+    "nome": "Obras Residenciais",
+    "keyword": "obras residenciais",
+    "categoria": "civil",
+    "h1": "Obras Residenciais em {local}",
+    "intro": "Obras residenciais em {local} com foco em qualidade, segurança e conforto, atendendo desde pequenas intervenções a construções completas.",
+    "subservicos": ["construção residencial", "reforma de casas", "ampliação residencial", "área de lazer", "muros e fechamentos"],
+    "beneficios": ["conforto e segurança", "valorização do imóvel", "soluções sob medida", "acompanhamento técnico", "qualidade nos acabamentos"],
+    "aplicacoes": ["casas", "sobrados", "condomínios", "áreas de lazer", "edículas"]
+  },
+  {
+    "slug": "obras-comerciais",
+    "nome": "Obras Comerciais",
+    "keyword": "obras comerciais",
+    "categoria": "civil",
+    "h1": "Obras Comerciais em {local}",
+    "intro": "Obras comerciais em {local} para lojas, escritórios e pontos comerciais, com execução ágil para o seu negócio funcionar o quanto antes.",
+    "subservicos": ["construção comercial", "reforma de lojas", "adequação de pontos comerciais", "fachadas comerciais", "salas e escritórios"],
+    "beneficios": ["agilidade na entrega", "menor tempo de loja parada", "acabamento profissional", "adequação a normas", "planejamento de custo"],
+    "aplicacoes": ["lojas", "escritórios", "restaurantes", "clínicas", "pontos comerciais"]
+  },
+  {
+    "slug": "obras-industriais",
+    "nome": "Obras Industriais",
+    "keyword": "obras industriais",
+    "categoria": "civil",
+    "h1": "Obras Industriais em {local}",
+    "intro": "Obras industriais em {local} com engenharia robusta, atendimento a normas técnicas e foco em produtividade e segurança.",
+    "subservicos": ["construção industrial", "pisos industriais", "ampliação de plantas", "áreas de produção", "infraestrutura industrial"],
+    "beneficios": ["alta resistência", "conformidade técnica", "execução planejada", "segurança operacional", "escalabilidade"],
+    "aplicacoes": ["indústrias", "fábricas", "centros logísticos", "plantas produtivas", "depósitos"]
+  },
+  {
+    "slug": "ampliacoes-e-adequacoes",
+    "nome": "Ampliações e Adequações de Espaços",
+    "keyword": "ampliações e adequações de espaços",
+    "categoria": "civil",
+    "h1": "Ampliações e Adequações de Espaços em {local}",
+    "intro": "Ampliações e adequações de espaços em {local} para aproveitar melhor o seu imóvel, com projeto técnico e execução segura.",
+    "subservicos": ["ampliação de imóvel", "adequação de layout", "adaptação para acessibilidade", "novos ambientes", "redimensionamento de espaços"],
+    "beneficios": ["mais espaço útil", "melhor aproveitamento", "soluções personalizadas", "valorização do imóvel", "execução sem grandes transtornos"],
+    "aplicacoes": ["residências", "comércios", "indústrias", "escritórios", "áreas de produção"]
+  }
+]

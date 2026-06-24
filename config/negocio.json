@@ -1,0 +1,42 @@
+{
+  "nome": "QUORUM ENGENHARIA",
+  "nomeCurto": "Quorum Engenharia",
+  "slug": "quorum-engenharia",
+  "segmento": "Engenharia Civil, execução de obras, reformas e estruturas metálicas",
+  "descricao": "A QUORUM ENGENHARIA atua na execução de obras, reformas e soluções em estruturas metálicas para clientes residenciais, comerciais e industriais. A empresa trabalha com planejamento, qualidade técnica, segurança e compromisso na entrega, oferecendo soluções completas para construção, reforma, ampliação, adequação de ambientes e execução de estruturas metálicas.",
+  "slogan": "Engenharia, execução e estruturas metálicas com qualidade, planejamento e compromisso.",
+  "sloganAlternativo": "Construímos, reformamos e executamos estruturas metálicas para obras residenciais, comerciais e industriais.",
+  "diferenciais": [
+    "Atendimento técnico especializado",
+    "Experiência em obras residenciais, comerciais e industriais",
+    "Especialização em estruturas metálicas",
+    "Planejamento e organização da obra",
+    "Compromisso com prazo, qualidade e segurança",
+    "Soluções personalizadas conforme a necessidade do cliente"
+  ],
+  "contato": {
+    "whatsapp": "5562981178466",
+    "whatsappExibicao": "(62) 9 8117-8466",
+    "email": "quorumcrystian@gmail.com",
+    "instagram": "@quorumengenharia",
+    "instagramUrl": "https://instagram.com/quorumengenharia"
+  },
+  "ctaPrincipal": "Solicitar orçamento pelo WhatsApp",
+  "ctaMensagemWhatsapp": "Olá! Vim pelo site e gostaria de solicitar um orçamento.",
+  "atuacao": {
+    "cidadePrincipal": "Goiânia",
+    "estado": "GO",
+    "estadoExtenso": "Goiás",
+    "regiao": "Goiânia e região metropolitana"
+  },
+  "dominio": "quorumengenharia.com.br",
+  "url": "https://quorumengenharia.com.br",
+  "anoFundacao": 2018,
+  "cor": {
+    "primaria": "#0a2540",
+    "secundaria": "#f59e0b",
+    "destaque": "#1e40af",
+    "texto": "#1f2937",
+    "fundoClaro": "#f8fafc"
+  }
+}
