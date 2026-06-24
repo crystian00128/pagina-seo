@@ -2,4 +2,6 @@ node_modules/
 *.log
 .DS_Store
 .env
+.env.local
 data/cache/
+config/ia.local.json

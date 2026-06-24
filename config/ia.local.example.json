@@ -1,0 +1,9 @@
+{
+  "_comentario": "Copie este arquivo para config/ia.local.json e preencha com a config do seu Claude Code Router (mesma do llm.txt). config/ia.local.json é ignorado pelo git e NUNCA deve ser commitado. Alternativa: exportar estas variaveis no ambiente antes de rodar 'npm run build:ia'.",
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:20128/v1",
+    "ANTHROPIC_AUTH_TOKEN": "COLOQUE_SEU_TOKEN_AQUI",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "kr/claude-sonnet-4.5-thinking-agentic",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "kr/claude-opus-4.8-thinking"
+  }
+}

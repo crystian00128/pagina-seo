@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "build": "node generator/gerar.js",
+    "build:ia": "node generator/gerar.js --ia",
     "piloto": "node generator/gerar.js --piloto",
+    "piloto:ia": "node generator/gerar.js --piloto --ia",
     "preview": "node generator/servidor.js"
   },
   "license": "UNLICENSED"

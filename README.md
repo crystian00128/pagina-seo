@@ -139,3 +139,42 @@ O gerador copia `public/` para `dist/` automaticamente a cada build, então as
 imagens entram no deploy junto com as páginas. Para trocar fotos ou logo, basta
 substituir os arquivos em `public/assets/` (mantendo os nomes) ou editar as
 referências em `config/negocio.json` (campos `marca`, `imagens` e `galeria`).
+
+
+---
+
+## Integração com IA (geração de conteúdo)
+
+O gerador pode produzir o conteúdo das páginas via IA (API compatível com
+Anthropic — funciona com o **Claude Code Router** local, o mesmo do `llm.txt`).
+
+> **Importante:** o endpoint do `llm.txt` é `http://127.0.0.1:20128` — ou seja,
+> roda na **sua máquina**. Por isso a geração com IA precisa ser executada
+> **localmente** (não num servidor remoto que não enxerga o seu `127.0.0.1`).
+
+### Como usar
+
+1. Garanta que o seu Claude Code Router esteja rodando (porta do `llm.txt`).
+2. Forneça a configuração de uma destas formas:
+   - **Variáveis de ambiente** (recomendado): `ANTHROPIC_BASE_URL`,
+     `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_DEFAULT_SONNET_MODEL`.
+   - **Arquivo local** `config/ia.local.json` (copie de `config/ia.local.example.json`).
+     Esse arquivo é **ignorado pelo git** — nunca será commitado.
+3. Rode:
+   ```bash
+   npm run build:ia        # site completo com conteúdo de IA
+   npm run piloto:ia       # piloto (poucas páginas) para testar
+   ```
+
+### Como funciona / segurança
+
+- Cada página gerada pela IA é **cacheada** em `data/cache/<slug>.json`
+  (pasta ignorada pelo git). Builds seguintes reusam o cache → você não paga/
+  recalcula o mesmo conteúdo. Apague a pasta para regenerar.
+- Se a IA não estiver configurada ou falhar, o gerador **cai automaticamente no
+  motor determinístico** (sem quebrar o build).
+- **Nenhum token fica no código nem no repositório.** Os arquivos
+  `config/ia.local.json`, `.env` e `data/cache/` estão no `.gitignore`.
+
+> ⚠️ O token presente no `llm.txt` do repositório `.claude` ficou exposto no
+> histórico do git. Recomenda-se **revogar/rotacionar** esse token.

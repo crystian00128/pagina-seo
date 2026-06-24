@@ -11,6 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const { gerarConteudoPagina } = require("./lib/conteudo");
+const { carregarConfigIA, iaDisponivel, gerarConteudoPaginaIA } = require("./lib/conteudo-ia");
 const { renderPaginaServico } = require("./lib/template");
 const { renderHome, renderMapaSite } = require("./lib/home");
 const gerarCss = require("./lib/css");
@@ -24,8 +25,9 @@ const negocio = JSON.parse(fs.readFileSync(path.join(ROOT, "config/negocio.json"
 let servicos = JSON.parse(fs.readFileSync(path.join(ROOT, "data/servicos.json"), "utf8"));
 let localidades = JSON.parse(fs.readFileSync(path.join(ROOT, "data/localidades.json"), "utf8"));
 
-// --------- modo piloto ----------
+// --------- modo piloto / IA ----------
 const PILOTO = process.argv.includes("--piloto");
+const USAR_IA = process.argv.includes("--ia");
 if (PILOTO) {
   servicos = servicos.slice(0, 2);
   localidades = localidades.slice(0, 5);
@@ -80,9 +82,21 @@ function relacionadosDe(servico, local, rng) {
 }
 
 // --------- geração ----------
-function gerar() {
+async function gerar() {
   console.log(`\n=== Gerador SEO — ${negocio.nome} ===`);
   console.log(PILOTO ? ">> MODO PILOTO" : ">> MODO COMPLETO");
+
+  // configura IA (opcional)
+  const cfgIA = USAR_IA ? carregarConfigIA() : {};
+  if (USAR_IA) {
+    if (iaDisponivel(cfgIA)) {
+      console.log(`>> IA ATIVA — modelo: ${cfgIA.model} | endpoint: ${cfgIA.baseUrl}`);
+    } else {
+      console.log(">> IA solicitada (--ia) mas SEM configuração (ANTHROPIC_BASE_URL/TOKEN/MODEL). Usando fallback determinístico.");
+    }
+  }
+  const fontes = { ia: 0, cache: 0, fallback: 0, "erro-fallback": 0 };
+
   limparDist();
 
   // copia assets estáticos (logo + fotos) de public/ para dist/
@@ -103,7 +117,14 @@ function gerar() {
       const url = `${negocio.url}/${slug}.html`;
       const rng = new Rng(`rel::${slug}`);
 
-      const conteudo = gerarConteudoPagina(servico, local, negocio);
+      let conteudo;
+      if (USAR_IA) {
+        const r = await gerarConteudoPaginaIA(servico, local, negocio, cfgIA);
+        conteudo = r.conteudo;
+        fontes[r.fonte] = (fontes[r.fonte] || 0) + 1;
+      } else {
+        conteudo = gerarConteudoPagina(servico, local, negocio);
+      }
       const relacionados = relacionadosDe(servico, local, rng);
 
       const html = renderPaginaServico({ negocio, servico, local, conteudo, url, relacionados });
@@ -144,9 +165,15 @@ function gerar() {
   // RESUMO
   console.log(`\n[OK] Assets copiados de public/: ${nAssets}`);
   console.log(`[OK] Páginas de serviço geradas: ${count}`);
+  if (USAR_IA) {
+    console.log(`[OK] Fontes do conteúdo -> IA: ${fontes.ia} | cache: ${fontes.cache} | fallback: ${fontes.fallback + fontes["erro-fallback"]}`);
+  }
   console.log(`[OK] + home + mapa-do-site + sitemap.xml + robots.txt`);
   console.log(`[OK] Total de URLs no sitemap: ${urlsSitemap.length}`);
   console.log(`[OK] Saída: ${path.relative(process.cwd(), DIST)}/\n`);
 }
 
-gerar();
+gerar().catch((e) => {
+  console.error("[ERRO] Falha na geração:", e);
+  process.exit(1);
+});
