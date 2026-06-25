@@ -1,0 +1,90 @@
+{
+  "_comentario": "EXEMPLO PREENCHIDO (nicho: dedetizadora) so para referencia. Copie a estrutura para o site.json real.",
+
+  "site": {
+    "name": "Pragatec Controle de Pragas",
+    "shortName": "Pragatec",
+    "domain": "https://www.pragatec.com.br",
+    "logo": "/assets/logo.webp",
+    "logoMark": "/assets/logo-mark.webp",
+    "foundedYear": 2015,
+    "tagline": "Dedetizacao profissional com garantia em Goiania e regiao.",
+    "taglineAlt": "Controle de pragas seguro para sua casa, comercio ou industria.",
+    "description": "A Pragatec realiza controle de pragas urbanas com produtos registrados, equipe tecnica e garantia, atendendo residencias, comercios e industrias.",
+    "theme": "default",
+    "lang": "pt-BR"
+  },
+
+  "brand": {
+    "colors": {
+      "primary": "#0f5132",
+      "accent": "#22c55e",
+      "dark": "#0a1f17",
+      "light": "#f3faf6",
+      "text": "#13241c",
+      "muted": "#5b7066",
+      "border": "#dceee4"
+    },
+    "fontHeading": "Plus Jakarta Sans",
+    "fontBody": "Inter"
+  },
+
+  "contact": {
+    "whatsapp": "5562984815203",
+    "whatsappDisplay": "(62) 9 8481-5203",
+    "whatsappMessage": "Ola! Vim pelo site e gostaria de um orcamento de dedetizacao.",
+    "phone": "+5562984815203",
+    "phoneDisplay": "(62) 9 8481-5203",
+    "email": "contato@pragatec.com.br",
+    "instagram": "@pragatec",
+    "instagramUrl": "https://instagram.com/pragatec"
+  },
+
+  "address": {
+    "showAddress": true,
+    "street": "Av. Central, 1000 - Setor Central",
+    "city": "Goiania",
+    "region": "GO",
+    "postalCode": "74000-000",
+    "country": "BR",
+    "geo": { "lat": -16.6869, "lng": -49.2648 },
+    "mapsEmbedUrl": ""
+  },
+
+  "businessType": "LocalBusiness",
+
+  "hours": {
+    "enabled": true,
+    "items": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "18:00" },
+      { "days": ["Sa"], "opens": "08:00", "closes": "12:00" }
+    ],
+    "humanText": "Seg a Sex 8h-18h, Sab 8h-12h"
+  },
+
+  "rating": { "enabled": true, "value": 4.9, "count": 213 },
+
+  "area": {
+    "mainCity": "Goiania",
+    "region": "Goiania e regiao metropolitana",
+    "state": "GO"
+  },
+
+  "differentials": [
+    "Produtos registrados na Anvisa",
+    "Tecnicos com EPI e treinamento",
+    "Garantia por escrito",
+    "Atendimento 24 horas"
+  ],
+
+  "images": { "hero": "/assets/img/hero.webp", "cta": "/assets/img/cta.webp" },
+  "gallery": [],
+
+  "cta": { "primary": "Solicitar orcamento pelo WhatsApp", "short": "Orcamento", "call": "Ligar agora" },
+
+  "ai": { "enabled": false, "provider": "command", "model": "claude-sonnet-4-5", "limit": 0, "commandTemplate": "claude -p {PROMPT_FILE}" },
+
+  "urls": { "structure": "flat" },
+
+  "interlink": { "sameServiceOtherLocations": 8, "otherServicesSameLocation": 6, "footerServices": true, "footerLocations": 12 }
+}

@@ -1,0 +1,59 @@
+name: Gerar e publicar o site
+
+# Roda manualmente (com opcoes) ou quando dados/tema/codigo mudarem.
+on:
+  workflow_dispatch:
+    inputs:
+      usar_ia:
+        description: "Usar IA no conteudo? (true/false). Requer config.ai.enabled e secret da IA."
+        required: false
+        default: "false"
+      limite_ia:
+        description: "Limite de paginas com IA (0 = todas). Use um numero pequeno para testar."
+        required: false
+        default: "0"
+  push:
+    branches: [main]
+    paths:
+      - "config/**"
+      - "data/**"
+      - "themes/**"
+      - "engine/**"
+      - "public/**"
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Cache do conteudo de IA: so paga paginas novas.
+      - name: Cache IA
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: ia-cache-${{ hashFiles('data/services.json','data/locations.json','config/site.json') }}
+          restore-keys: ia-cache-
+
+      - name: Gerar o site
+        run: |
+          if [ "${{ github.event.inputs.usar_ia }}" = "true" ]; then
+            npm run build:ai
+          else
+            npm run build
+          fi
+        env:
+          IA_LIMIT: ${{ github.event.inputs.limite_ia || '0' }}
+          # Descomente conforme o provider escolhido em config/site.json:
+          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+
+      - name: Publicar no Netlify
+        run: npx --yes netlify-cli deploy --dir=dist --prod --message "Deploy via GitHub Actions"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
