@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+{{SEO}}
+<style>:root{--primary:{{COLOR_PRIMARY}};--accent:{{COLOR_ACCENT}};--dark:{{COLOR_DARK}};--light:{{COLOR_LIGHT}};--text:{{COLOR_TEXT}};--muted:{{COLOR_MUTED}};--border:{{COLOR_BORDER}};--fh:'{{FONT_HEADING}}';--fb:'{{FONT_BODY}}'}</style>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="hd"><div class="ct hd-in"><a href="/" class="logo"><img src="{{LOGO}}" alt="{{SITE_NAME}}" height="38"></a></div></header>
+<main class="ct">
+  <h1>Mapa do site</h1>
+  <ul class="il cols">
+    <!-- @repeat:paginas -->
+    <li><a href="{{LINK}}">{{TEXTO}}</a></li>
+    <!-- @endrepeat -->
+  </ul>
+</main>
+<footer class="ft"><div class="ct ft-bottom">© {{YEAR}} {{SITE_NAME}}</div></footer>
+</body>
+</html>

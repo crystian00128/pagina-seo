@@ -1,0 +1,118 @@
+{
+  "_comentario": "ARQUIVO PRINCIPAL DO CLIENTE. Preencha tudo aqui. Nada de codigo e necessario. Use site.example.json como referencia ja preenchida.",
+
+  "site": {
+    "name": "Nome da Empresa LTDA",
+    "shortName": "Empresa",
+    "domain": "https://www.seudominio.com.br",
+    "logo": "/assets/logo.webp",
+    "logoMark": "/assets/logo-mark.webp",
+    "foundedYear": 2018,
+    "tagline": "Sua frase de efeito principal aqui.",
+    "taglineAlt": "Frase de apoio / subtitulo.",
+    "description": "Descricao completa da empresa, o que faz, para quem, diferenciais.",
+    "theme": "default",
+    "lang": "pt-BR"
+  },
+
+  "brand": {
+    "colors": {
+      "primary": "#0a2a4a",
+      "accent": "#2e6fe0",
+      "dark": "#0b1320",
+      "light": "#f5f8fc",
+      "text": "#16202e",
+      "muted": "#5b6b80",
+      "border": "#e3e9f2"
+    },
+    "fontHeading": "Plus Jakarta Sans",
+    "fontBody": "Inter"
+  },
+
+  "contact": {
+    "whatsapp": "5562000000000",
+    "whatsappDisplay": "(62) 0 0000-0000",
+    "whatsappMessage": "Ola! Vim pelo site e gostaria de solicitar um orcamento.",
+    "phone": "+5562000000000",
+    "phoneDisplay": "(62) 0000-0000",
+    "email": "contato@seudominio.com.br",
+    "instagram": "@suaempresa",
+    "instagramUrl": "https://instagram.com/suaempresa"
+  },
+
+  "address": {
+    "showAddress": true,
+    "street": "Rua Exemplo, 123 - Bairro",
+    "city": "Goiania",
+    "region": "GO",
+    "postalCode": "74000-000",
+    "country": "BR",
+    "geo": { "lat": -16.6869, "lng": -49.2648 },
+    "mapsEmbedUrl": ""
+  },
+
+  "businessType": "LocalBusiness",
+
+  "hours": {
+    "enabled": true,
+    "items": [
+      { "days": ["Mo", "Tu", "We", "Th", "Fr"], "opens": "08:00", "closes": "18:00" },
+      { "days": ["Sa"], "opens": "08:00", "closes": "12:00" }
+    ],
+    "humanText": "Seg a Sex 8h-18h, Sab 8h-12h"
+  },
+
+  "rating": {
+    "enabled": false,
+    "_aviso": "So ative com avaliacoes REAIS (ex: Google Meu Negocio). Inventar nota viola as regras do Google.",
+    "value": 4.9,
+    "count": 0
+  },
+
+  "area": {
+    "mainCity": "Goiania",
+    "region": "Goiania e regiao metropolitana",
+    "state": "GO"
+  },
+
+  "differentials": [
+    "Atendimento rapido",
+    "Equipe especializada",
+    "Orcamento sem compromisso",
+    "Garantia no servico"
+  ],
+
+  "images": {
+    "hero": "/assets/img/hero.webp",
+    "cta": "/assets/img/cta.webp"
+  },
+
+  "gallery": [],
+
+  "cta": {
+    "primary": "Solicitar orcamento pelo WhatsApp",
+    "short": "Orcamento",
+    "call": "Ligar agora"
+  },
+
+  "ai": {
+    "enabled": false,
+    "_comentario": "enabled=false usa textos automaticos (gratis). enabled=true usa IA. provider: 'command' (qualquer CLI), 'kiro-cli', 'anthropic' ou 'openai'.",
+    "provider": "command",
+    "model": "claude-sonnet-4-5",
+    "limit": 0,
+    "commandTemplate": "claude -p {PROMPT_FILE}"
+  },
+
+  "urls": {
+    "structure": "flat",
+    "_comentario": "flat = servico-bairro.html | folders = /servico/servico-bairro.html"
+  },
+
+  "interlink": {
+    "sameServiceOtherLocations": 8,
+    "otherServicesSameLocation": 6,
+    "footerServices": true,
+    "footerLocations": 12
+  }
+}

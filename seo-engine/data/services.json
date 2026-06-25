@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "dedetizacao",
+    "name": "Dedetizacao",
+    "short": "Eliminacao de baratas, formigas e insetos com produtos registrados.",
+    "keywords": ["dedetizacao", "controle de insetos", "dedetizadora"],
+    "applications": ["residencias", "comercios", "restaurantes", "escritorios", "industrias"],
+    "benefits": ["produtos seguros", "garantia", "tecnico especializado", "sem cheiro forte", "atendimento rapido"]
+  },
+  {
+    "slug": "desratizacao",
+    "name": "Desratizacao",
+    "short": "Controle e eliminacao de ratos e roedores com seguranca.",
+    "keywords": ["desratizacao", "controle de ratos", "eliminar roedores"],
+    "applications": ["residencias", "galpoes", "comercios", "condominios", "industrias"],
+    "benefits": ["iscas seguras", "monitoramento", "garantia", "discrecao", "laudo tecnico"]
+  },
+  {
+    "slug": "descupinizacao",
+    "name": "Descupinizacao",
+    "short": "Eliminacao de cupins de madeira e de solo com tratamento duradouro.",
+    "keywords": ["descupinizacao", "controle de cupim", "eliminar cupins"],
+    "applications": ["moveis", "estruturas de madeira", "telhados", "residencias", "lojas"],
+    "benefits": ["tratamento localizado", "garantia estendida", "protecao da madeira", "tecnico especializado"]
+  },
+  {
+    "slug": "controle-de-escorpioes",
+    "name": "Controle de Escorpioes",
+    "short": "Manejo seguro de escorpioes para proteger sua familia.",
+    "keywords": ["controle de escorpioes", "dedetizacao de escorpiao"],
+    "applications": ["residencias", "quintais", "condominios", "terrenos", "comercios"],
+    "benefits": ["vistoria completa", "vedacao de pontos", "seguranca da familia", "acompanhamento"]
+  }
+]

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+{{SEO}}
+<style>:root{--primary:{{COLOR_PRIMARY}};--accent:{{COLOR_ACCENT}};--dark:{{COLOR_DARK}};--light:{{COLOR_LIGHT}};--text:{{COLOR_TEXT}};--muted:{{COLOR_MUTED}};--border:{{COLOR_BORDER}};--fh:'{{FONT_HEADING}}';--fb:'{{FONT_BODY}}'}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={{FONT_HEADING}}:wght@600;700;800&family={{FONT_BODY}}:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+{{SCHEMA}}
+</head>
+<body>
+<header class="hd">
+  <div class="ct hd-in">
+    <a href="/" class="logo"><img src="{{LOGO}}" alt="{{SITE_NAME}}" height="38"></a>
+    <nav class="nav"><ul>{{NAV}}</ul></nav>
+    <div class="hd-cta">
+      <!-- @if:HAS_PHONE --><a class="tel" href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a><!-- @endif -->
+      <a class="btn wpp" href="{{WHATSAPP_LINK}}" rel="nofollow">{{CTA_SHORT}}</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero home">
+  <div class="ct">
+    <h1>{{TAGLINE}}</h1>
+    <p class="lead">{{TAGLINE_ALT}}</p>
+    <!-- @if:HAS_RATING --><p class="stars">★★★★★ <strong>{{RATING_VALUE}}</strong> ({{RATING_COUNT}} avaliacoes)</p><!-- @endif -->
+    <div class="cta-row">
+      <a class="btn wpp lg" href="{{WHATSAPP_LINK}}" rel="nofollow">{{CTA_PRIMARY}}</a>
+      <!-- @if:HAS_PHONE --><a class="btn out lg" href="tel:{{PHONE}}">{{CTA_CALL}}</a><!-- @endif -->
+    </div>
+  </div>
+</section>
+
+<main class="ct">
+  <section class="blk">
+    <h2>Nossos servicos</h2>
+    <div class="cards">
+      <!-- @repeat:servicos -->
+      <a class="card" href="{{SERVICE_LINK}}"><h3>{{SERVICE}}</h3><p>{{SERVICE_SHORT}}</p><span>Saiba mais &rarr;</span></a>
+      <!-- @endrepeat -->
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Por que escolher a {{SHORT_NAME}}</h2>
+    <ul class="chips">{{DIFERENCIAIS}}</ul>
+  </section>
+
+  <section class="blk">
+    <h2>Onde atendemos</h2>
+    <ul class="il cols">
+      <!-- @repeat:localidades -->
+      <li><a href="{{LOCATION_LINK}}">{{LOCATION}}</a></li>
+      <!-- @endrepeat -->
+    </ul>
+  </section>
+</main>
+
+<section class="band">
+  <div class="ct">
+    <h2>Vamos comecar?</h2>
+    <p>{{DESCRIPTION}}</p>
+    <a class="btn wpp lg" href="{{WHATSAPP_LINK}}" rel="nofollow">{{CTA_PRIMARY}}</a>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="ct ft-grid">
+    <div><img src="{{LOGO_MARK}}" alt="{{SITE_NAME}}" height="44"><p>{{DESCRIPTION}}</p></div>
+    <div><h3>Servicos</h3><ul>{{FOOTER_SERVICES}}</ul></div>
+    <div><h3>Atendemos</h3><ul>{{FOOTER_LOCATIONS}}</ul></div>
+    <div><h3>Contato</h3>
+      <ul class="ct-list">
+        <li><a href="{{WHATSAPP_LINK}}" rel="nofollow">WhatsApp {{WHATSAPP_DISPLAY}}</a></li>
+        <!-- @if:HAS_PHONE --><li><a href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a></li><!-- @endif -->
+        <li><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></li>
+        <li><a href="{{INSTAGRAM_URL}}" rel="nofollow">{{INSTAGRAM}}</a></li>
+        <!-- @if:HAS_ADDRESS --><li>{{ADDRESS}}</li><!-- @endif -->
+      </ul>
+    </div>
+  </div>
+  <div class="ct ft-bottom">© {{YEAR}} {{SITE_NAME}} — <a href="/mapa-do-site.html">Mapa do site</a></div>
+</footer>
+
+<a class="float" href="{{WHATSAPP_LINK}}" rel="nofollow" aria-label="WhatsApp">WhatsApp</a>
+</body>
+</html>

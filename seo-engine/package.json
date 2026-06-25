@@ -1,0 +1,12 @@
+{
+  "name": "seo-engine",
+  "version": "1.0.0",
+  "description": "Motor de SEO programatico (multi-nicho): gera centenas/milhares de paginas otimizadas a partir de config + dados, com interlinking, schema, sitemap e IA opcional.",
+  "scripts": {
+    "build": "node engine/build.js",
+    "build:ai": "node engine/build.js --ai",
+    "webp": "node scripts/converter-webp.js",
+    "preview": "node engine/preview.js"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,12 @@
+[
+  { "slug": "setor-bueno", "name": "Setor Bueno", "city": "Goiania", "type": "bairro", "region": "sul" },
+  { "slug": "setor-oeste", "name": "Setor Oeste", "city": "Goiania", "type": "bairro", "region": "central" },
+  { "slug": "setor-marista", "name": "Setor Marista", "city": "Goiania", "type": "bairro", "region": "sul" },
+  { "slug": "jardim-goias", "name": "Jardim Goias", "city": "Goiania", "type": "bairro", "region": "sul" },
+  { "slug": "setor-central", "name": "Setor Central", "city": "Goiania", "type": "bairro", "region": "central" },
+  { "slug": "setor-sul", "name": "Setor Sul", "city": "Goiania", "type": "bairro", "region": "sul" },
+  { "slug": "setor-campinas", "name": "Setor Campinas", "city": "Goiania", "type": "bairro", "region": "oeste" },
+  { "slug": "aparecida-de-goiania", "name": "Aparecida de Goiania", "city": "Aparecida de Goiania", "type": "cidade", "region": "metropolitana" },
+  { "slug": "senador-canedo", "name": "Senador Canedo", "city": "Senador Canedo", "type": "cidade", "region": "metropolitana" },
+  { "slug": "trindade", "name": "Trindade", "city": "Trindade", "type": "cidade", "region": "metropolitana" }
+]
