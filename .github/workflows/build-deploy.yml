@@ -1,8 +1,17 @@
 name: Gerar site com IA (Kiro) e publicar no Netlify
 
-# Roda manualmente (Actions > Run workflow) ou quando dados/código mudarem.
+# Roda manualmente (Actions > Run workflow, com opções) ou quando dados/código mudarem.
 on:
   workflow_dispatch:
+    inputs:
+      limite:
+        description: "Quantas páginas usam IA (0 = TODAS as 308). Comece com 8 para testar barato."
+        required: false
+        default: "8"
+      modelo:
+        description: "Modelo do Kiro (ex: claude-opus-4.6, claude-sonnet-4.5, claude-haiku-4.5)"
+        required: false
+        default: "claude-opus-4.6"
   push:
     branches: [main]
     paths:
@@ -24,8 +33,7 @@ jobs:
         with:
           node-version: "20"
 
-      # Reaproveita o conteúdo de IA já gerado: só páginas novas/alteradas
-      # consomem créditos. A chave do cache muda quando os dados mudam.
+      # Reaproveita conteúdo de IA já gerado: só páginas novas consomem créditos.
       - name: Cache do conteúdo de IA
         uses: actions/cache@v4
         with:
@@ -37,7 +45,6 @@ jobs:
       - name: Instalar Kiro CLI
         run: |
           curl -fsSL https://cli.kiro.dev/install | bash
-          # garante o binário no PATH dos próximos steps
           for d in "$HOME/.local/bin" "$HOME/.kiro/bin" "$HOME/bin" "/usr/local/bin"; do
             [ -d "$d" ] && echo "$d" >> "$GITHUB_PATH"
           done
@@ -47,9 +54,8 @@ jobs:
         env:
           KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
 
-      - name: Definir modelo padrão (Claude Opus)
-        # ajuste o id do modelo se necessário (veja: kiro-cli /model)
-        run: kiro-cli settings chat.defaultModel claude-opus-4.6
+      - name: Definir modelo
+        run: kiro-cli settings chat.defaultModel "${{ github.event.inputs.modelo || 'claude-opus-4.6' }}"
         env:
           KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
 
@@ -58,9 +64,11 @@ jobs:
         env:
           IA_PROVIDER: kiro-cli
           KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+          # Em push automático usa 8 (barato). Em run manual usa o valor escolhido.
+          IA_LIMITE: ${{ github.event.inputs.limite || '8' }}
 
       - name: Publicar no Netlify (produção)
-        run: npx --yes netlify-cli deploy --dir=dist --prod --message "Deploy via GitHub Actions (conteúdo IA)"
+        run: npx --yes netlify-cli deploy --dir=dist --prod --message "Deploy via GitHub Actions (IA)"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
