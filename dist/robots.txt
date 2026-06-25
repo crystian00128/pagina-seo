@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://quorumengenharia.com.br/sitemap.xml
