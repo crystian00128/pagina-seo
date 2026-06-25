@@ -11,7 +11,7 @@
 <body>
 <header class="hd">
   <div class="ct hd-in">
-    <a href="/" class="logo"><img src="{{LOGO}}" alt="{{SITE_NAME}}" height="38"></a>
+    <a href="/" class="logo"><img src="{{LOGO}}" alt="{{SITE_NAME}}" height="38" decoding="async" fetchpriority="high"></a>
     <nav class="nav"><ul>{{NAV}}</ul></nav>
     <div class="hd-cta">
       <!-- @if:HAS_PHONE --><a class="tel" href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a><!-- @endif -->
@@ -67,7 +67,7 @@
 
 <footer class="ft">
   <div class="ct ft-grid">
-    <div><img src="{{LOGO_MARK}}" alt="{{SITE_NAME}}" height="44"><p>{{DESCRIPTION}}</p></div>
+    <div><img src="{{LOGO_MARK}}" alt="{{SITE_NAME}}" height="44" loading="lazy" decoding="async"><p>{{DESCRIPTION}}</p></div>
     <div><h3>Servicos</h3><ul>{{FOOTER_SERVICES}}</ul></div>
     <div><h3>Atendemos</h3><ul>{{FOOTER_LOCATIONS}}</ul></div>
     <div><h3>Contato</h3>

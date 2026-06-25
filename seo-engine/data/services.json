@@ -5,7 +5,12 @@
     "short": "Eliminacao de baratas, formigas e insetos com produtos registrados.",
     "keywords": ["dedetizacao", "controle de insetos", "dedetizadora"],
     "applications": ["residencias", "comercios", "restaurantes", "escritorios", "industrias"],
-    "benefits": ["produtos seguros", "garantia", "tecnico especializado", "sem cheiro forte", "atendimento rapido"]
+    "benefits": ["produtos seguros", "garantia", "tecnico especializado", "sem cheiro forte", "atendimento rapido"],
+    "variations": [
+      { "slug": "dedetizacao-de-baratas", "name": "Dedetizacao de Baratas" },
+      { "slug": "dedetizacao-de-formigas", "name": "Dedetizacao de Formigas" },
+      { "slug": "dedetizacao-24-horas", "name": "Dedetizacao 24 Horas" }
+    ]
   },
   {
     "slug": "desratizacao",
@@ -13,7 +18,10 @@
     "short": "Controle e eliminacao de ratos e roedores com seguranca.",
     "keywords": ["desratizacao", "controle de ratos", "eliminar roedores"],
     "applications": ["residencias", "galpoes", "comercios", "condominios", "industrias"],
-    "benefits": ["iscas seguras", "monitoramento", "garantia", "discrecao", "laudo tecnico"]
+    "benefits": ["iscas seguras", "monitoramento", "garantia", "discrecao", "laudo tecnico"],
+    "variations": [
+      { "slug": "controle-de-ratos", "name": "Controle de Ratos" }
+    ]
   },
   {
     "slug": "descupinizacao",

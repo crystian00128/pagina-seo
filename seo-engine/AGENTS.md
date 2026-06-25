@@ -39,6 +39,9 @@ Para mais/menos páginas, adicione/remova itens em `services.json` e `locations.
    Não deixe campos de avaliação (`rating`) ativos sem nota real do Google Meu Negócio.
 2. **Serviços** → edite `data/services.json`. Cada serviço:
    `{ "slug", "name", "short", "keywords":[], "applications":[], "benefits":[] }`
+   - **Variações de palavra-chave (opcional, recomendado):** adicione `"variations": [{ "slug", "name" }]`
+     para criar páginas extras de termos relacionados (ex.: "Dedetizacao de Baratas",
+     "Dedetizacao 24 Horas"). Cada variação vira uma página a mais e entra no interlinking.
 3. **Localidades** → edite `data/locations.json`. Cada item:
    `{ "slug", "name", "city", "type":"bairro|cidade", "region" }`
 4. **Imagens** → coloque logo/fotos em `public/assets/` (caminhos batem com `config`).
@@ -90,6 +93,10 @@ Em `config/site.json` → bloco `ai`:
 
 Títulos/descrições/H1 dinâmicos, **interlinking cruzado**, Schema.org
 (LocalBusiness, Service, FAQPage, BreadcrumbList, GeoCoordinates, OpeningHours,
-AggregateRating), `sitemap.xml`, `robots.txt`, canonical, Open Graph,
-telefone clicável, menu de navegação e estrutura de URL configurável
+AggregateRating), `sitemap.xml` (com prioridade/lastmod), `robots.txt`, canonical, Open Graph,
+telefone clicável, menu de navegação, **variações de palavra-chave**, **página 404**,
+**minificação de HTML + cache de assets (PageSpeed)** e estrutura de URL configurável
 (`urls.structure`: `flat` ou `folders`).
+
+Para publicar, veja `DEPLOY.md` (Netlify arrastar-soltar, GitHub Actions ou outra hospedagem).
+`netlify.toml` e `.github/workflows/deploy.yml` já vêm prontos.
