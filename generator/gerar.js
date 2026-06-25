@@ -90,9 +90,13 @@ async function gerar() {
   const cfgIA = USAR_IA ? carregarConfigIA() : {};
   if (USAR_IA) {
     if (iaDisponivel(cfgIA)) {
-      console.log(`>> IA ATIVA — modelo: ${cfgIA.model} | endpoint: ${cfgIA.baseUrl}`);
+      if (cfgIA.provider === "kiro-cli") {
+        console.log(`>> IA ATIVA — provedor: kiro-cli (Kiro CLI headless) | binário: ${cfgIA.kiroBin}`);
+      } else {
+        console.log(`>> IA ATIVA — provedor: anthropic-http | modelo: ${cfgIA.model} | endpoint: ${cfgIA.baseUrl}`);
+      }
     } else {
-      console.log(">> IA solicitada (--ia) mas SEM configuração (ANTHROPIC_BASE_URL/TOKEN/MODEL). Usando fallback determinístico.");
+      console.log(">> IA solicitada (--ia) mas SEM configuração válida. Usando fallback determinístico.");
     }
   }
   const fontes = { ia: 0, cache: 0, fallback: 0, "erro-fallback": 0 };
