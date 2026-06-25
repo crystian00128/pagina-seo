@@ -178,3 +178,60 @@ Anthropic — funciona com o **Claude Code Router** local, o mesmo do `llm.txt`)
 
 > ⚠️ O token presente no `llm.txt` do repositório `.claude` ficou exposto no
 > histórico do git. Recomenda-se **revogar/rotacionar** esse token.
+
+
+---
+
+## 🔴 AÇÃO DE SEGURANÇA NECESSÁRIA — rotacione a chave do Kiro
+
+Uma chave `ksk_...` foi commitada por engano no arquivo `key kiro` (já removido
+deste commit). Como o git guarda o histórico, **a chave continua visível em
+commits antigos**. Por isso:
+
+1. Acesse [app.kiro.dev/settings/api-keys](https://app.kiro.dev/settings/api-keys)
+   e **revogue/exclua** a chave antiga.
+2. **Gere uma nova chave** e use-a APENAS como GitHub Secret (passo abaixo).
+3. Nunca coloque a chave em arquivos do repositório.
+
+---
+
+## Publicação automática com IA (GitHub Actions + Kiro CLI + Netlify)
+
+O workflow `.github/workflows/build-deploy.yml` gera o site com conteúdo de IA
+(via **Kiro CLI headless**) e publica no Netlify — **sem depender do seu PC**.
+
+### 1) Adicione os Secrets no GitHub
+Repositório → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Onde obter |
+|---|---|
+| `KIRO_API_KEY` | Nova chave `ksk_...` em app.kiro.dev/settings/api-keys |
+| `NETLIFY_AUTH_TOKEN` | Netlify → User settings → Applications → New access token |
+| `NETLIFY_SITE_ID` | Netlify → Site settings → General → **Site ID** (API ID) |
+
+### 2) Desative o build automático do Netlify (importante!)
+Se o Netlify estiver conectado ao repositório pelo Git dele, ele faria um build
+**sem IA** e sobrescreveria o deploy. Em **Netlify → Site → Build & deploy →
+Continuous deployment**, use **"Stop builds"** (ou Build command vazio). Quem
+publica passa a ser o GitHub Actions.
+
+### 3) Rode
+- Automático: a cada `push` na `main` que altere `config/`, `data/`, `generator/` ou `public/`.
+- Manual: aba **Actions → "Gerar site com IA (Kiro)..." → Run workflow**.
+
+### Como funciona / custos
+- O provedor **`kiro-cli`** (em `generator/lib/conteudo-ia.js`) roda
+  `kiro-cli chat --no-interactive` e extrai o JSON do conteúdo.
+- O **cache** (`data/cache/`) é preservado entre execuções pelo `actions/cache`,
+  então **só páginas novas/alteradas consomem créditos**.
+- Modelo padrão: **Claude Opus** (`claude-opus-4.6`). Para reduzir custo no
+  volume, troque por um modelo mais barato no step "Definir modelo padrão".
+- Se a IA falhar, o gerador cai no **motor determinístico** (build não quebra).
+
+### Rodar localmente (na sua máquina, sem CI)
+```bash
+export KIRO_API_KEY=ksk_sua_nova_chave
+kiro-cli settings chat.defaultModel claude-opus-4.6
+IA_PROVIDER=kiro-cli npm run piloto:ia   # testa poucas páginas
+IA_PROVIDER=kiro-cli npm run build:ia    # site completo
+```
