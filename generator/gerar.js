@@ -28,6 +28,8 @@ let localidades = JSON.parse(fs.readFileSync(path.join(ROOT, "data/localidades.j
 // --------- modo piloto / IA ----------
 const PILOTO = process.argv.includes("--piloto");
 const USAR_IA = process.argv.includes("--ia");
+// IA_LIMITE: nº máximo de páginas que usam IA (resto = determinístico). 0 = sem limite.
+const IA_LIMITE = USAR_IA ? parseInt(process.env.IA_LIMITE || "0", 10) || 0 : 0;
 if (PILOTO) {
   servicos = servicos.slice(0, 2);
   localidades = localidades.slice(0, 5);
@@ -95,11 +97,13 @@ async function gerar() {
       } else {
         console.log(`>> IA ATIVA — provedor: anthropic-http | modelo: ${cfgIA.model} | endpoint: ${cfgIA.baseUrl}`);
       }
+      console.log(IA_LIMITE ? `>> LIMITE de IA: ${IA_LIMITE} páginas (resto = determinístico) — modo teste/econômico` : ">> Sem limite de IA (todas as páginas).");
     } else {
       console.log(">> IA solicitada (--ia) mas SEM configuração válida. Usando fallback determinístico.");
     }
   }
   const fontes = { ia: 0, cache: 0, fallback: 0, "erro-fallback": 0 };
+  let iaAttempts = 0;
 
   limparDist();
 
@@ -122,7 +126,9 @@ async function gerar() {
       const rng = new Rng(`rel::${slug}`);
 
       let conteudo;
-      if (USAR_IA) {
+      const dentroDoLimite = !IA_LIMITE || iaAttempts < IA_LIMITE;
+      if (USAR_IA && dentroDoLimite) {
+        iaAttempts++;
         const r = await gerarConteudoPaginaIA(servico, local, negocio, cfgIA);
         conteudo = r.conteudo;
         fontes[r.fonte] = (fontes[r.fonte] || 0) + 1;
