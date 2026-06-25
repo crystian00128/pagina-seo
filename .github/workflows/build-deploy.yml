@@ -1,0 +1,66 @@
+name: Gerar site com IA (Kiro) e publicar no Netlify
+
+# Roda manualmente (Actions > Run workflow) ou quando dados/código mudarem.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/**"
+      - "data/**"
+      - "generator/**"
+      - "public/**"
+      - ".github/workflows/**"
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Reaproveita o conteúdo de IA já gerado: só páginas novas/alteradas
+      # consomem créditos. A chave do cache muda quando os dados mudam.
+      - name: Cache do conteúdo de IA
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: ia-cache-${{ hashFiles('data/servicos.json','data/localidades.json','config/negocio.json') }}
+          restore-keys: |
+            ia-cache-
+
+      - name: Instalar Kiro CLI
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash
+          # garante o binário no PATH dos próximos steps
+          for d in "$HOME/.local/bin" "$HOME/.kiro/bin" "$HOME/bin" "/usr/local/bin"; do
+            [ -d "$d" ] && echo "$d" >> "$GITHUB_PATH"
+          done
+
+      - name: Conferir Kiro CLI
+        run: kiro-cli version
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+
+      - name: Definir modelo padrão (Claude Opus)
+        # ajuste o id do modelo se necessário (veja: kiro-cli /model)
+        run: kiro-cli settings chat.defaultModel claude-opus-4.6
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+
+      - name: Gerar o site com IA
+        run: npm run build:ia
+        env:
+          IA_PROVIDER: kiro-cli
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+
+      - name: Publicar no Netlify (produção)
+        run: npx --yes netlify-cli deploy --dir=dist --prod --message "Deploy via GitHub Actions (conteúdo IA)"
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
