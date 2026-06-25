@@ -1,33 +1,22 @@
 // ============================================================
-// MOTOR DE CONTEÚDO VIA IA — dois provedores selecionáveis:
+// MOTOR DE CONTEÚDO VIA IA — provedores "kiro-cli" e "anthropic-http".
 //
-//  1) "kiro-cli"      -> roda o Kiro CLI em modo headless (KIRO_API_KEY).
-//                        Funciona LOCAL e em CI/CD (GitHub Actions). RECOMENDADO.
-//  2) "anthropic-http"-> chama um endpoint Anthropic-compatible (ex.: Claude
-//                        Code Router / 9router em http://127.0.0.1:.../v1).
+// Formato de saída ROBUSTO (à prova de CLI tagarela): em vez de pedir JSON
+// (que quebra com aspas/markdown/ANSI), pedimos LINHAS MARCADAS (@TITLE@,
+// @H1@, @SEC@, @P@, @FAQ@). O parser ignora qualquer ruído ao redor.
 //
-// Seleção do provedor (env IA_PROVIDER) ou detecção automática:
-//   - KIRO_API_KEY definido        -> kiro-cli
-//   - ANTHROPIC_BASE_URL definido  -> anthropic-http
-//
-// NENHUM token fica no código. Defina por variáveis de ambiente
-// (GitHub Secrets em CI) ou em config/ia.local.json (ignorado pelo git).
-//
-// Cada página é cacheada em data/cache/<slug>.json (ignorado pelo git) para
-// não pagar/recalcular o mesmo conteúdo. Apague a pasta para regenerar.
+// Cache em data/cache/<slug>.json. Fallback determinístico em qualquer falha.
 // ============================================================
 
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { gerarConteudoPagina } = require("./conteudo"); // fallback determinístico
+const { gerarConteudoPagina } = require("./conteudo");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const CACHE_DIR = path.join(ROOT, "data", "cache");
-const J_INI = "<<<JSON>>>";
-const J_FIM = "<<<FIM>>>";
 
-// ---- carrega config (env > config/ia.local.json) ----
+// ---- config (env > config/ia.local.json) ----
 function carregarConfigIA() {
   const cfg = {
     provider: process.env.IA_PROVIDER || null,
@@ -51,7 +40,6 @@ function carregarConfigIA() {
       console.warn("[IA] config/ia.local.json inválido:", e.message);
     }
   }
-  // detecção automática do provedor
   if (!cfg.provider) {
     if (cfg.kiroApiKey) cfg.provider = "kiro-cli";
     else if (cfg.baseUrl && cfg.token) cfg.provider = "anthropic-http";
@@ -65,37 +53,55 @@ function iaDisponivel(cfg) {
   return false;
 }
 
-// ---- prompt (pede JSON delimitado por marcas, fácil de extrair) ----
+// ---- prompt em LINHAS MARCADAS (robusto) ----
 function montarPrompt(servico, local, negocio) {
   const ondeAtende = local.tipo === "bairro" ? `no bairro ${local.nome}, em ${local.cidade}` : `em ${local.nome}`;
   return `Você é redator de SEO especializado em engenharia civil e construção no Brasil.
 Escreva o conteúdo de UMA página de site para a empresa "${negocio.nome}" sobre o serviço "${servico.nome}" ${ondeAtende} (${negocio.atuacao.estado}).
+Contexto: ${negocio.descricao}
+Diferenciais: ${negocio.diferenciais.join("; ")}. Subserviços: ${servico.subservicos.join(", ")}.
+Regras: PT-BR, tom profissional e humano, sem repetição; cite o local naturalmente (sem keyword stuffing); conteúdo útil; NÃO invente CREA, CNPJ, telefones ou preços.
 
-Contexto da empresa: ${negocio.descricao}
-Diferenciais: ${negocio.diferenciais.join("; ")}.
-Serviço/keyword principal: "${servico.keyword}". Subserviços: ${servico.subservicos.join(", ")}.
-
-Regras: Português do Brasil, tom profissional e humano, sem repetição; mencione o local de forma natural (sem keyword stuffing); conteúdo útil e específico; NÃO invente CREA, CNPJ, telefones nem preços.
-
-IMPORTANTE: responda SOMENTE com um JSON válido, sem nenhum texto antes ou depois, delimitado EXATAMENTE pelas marcas ${J_INI} e ${J_FIM}, neste formato:
-${J_INI}
-{"title":"até 60 caracteres","metaDescription":"até 155 caracteres","h1":"H1 da página","intro":"abertura 2-3 frases","secoes":[{"titulo":"h2","paragrafos":["p","p"]},{"titulo":"h2","paragrafos":["p"]}],"faq":[{"q":"pergunta","a":"resposta"},{"q":"pergunta","a":"resposta"},{"q":"pergunta","a":"resposta"}]}
-${J_FIM}`;
+RESPONDA SOMENTE com as linhas marcadas abaixo, NADA antes ou depois, SEM markdown, SEM aspas extras, cada item em UMA única linha (sem quebras de linha dentro do texto):
+@TITLE@ título até 60 caracteres
+@META@ meta description até 155 caracteres
+@H1@ título principal da página
+@INTRO@ parágrafo de abertura com 2 a 3 frases
+@SEC@ subtítulo da primeira seção
+@P@ parágrafo da primeira seção
+@P@ outro parágrafo da primeira seção
+@SEC@ subtítulo da segunda seção
+@P@ parágrafo da segunda seção
+@FAQ@ pergunta 1 :: resposta 1
+@FAQ@ pergunta 2 :: resposta 2
+@FAQ@ pergunta 3 :: resposta 3`;
 }
 
-// ---- extrai o JSON da resposta (marcas -> chaves -> erro) ----
-function extrairJson(txt) {
-  let bloco = null;
-  const i = txt.indexOf(J_INI);
-  const f = txt.lastIndexOf(J_FIM);
-  if (i !== -1 && f !== -1 && f > i) {
-    bloco = txt.slice(i + J_INI.length, f);
-  } else {
-    const m = txt.match(/\{[\s\S]*\}/);
-    if (m) bloco = m[0];
+// ---- parser tolerante (ignora ruído, ANSI, e linhas fora do formato) ----
+function stripAnsi(s) {
+  return s.replace(/\x1B\[[0-9;]*[A-Za-z]/g, "");
+}
+function parseMarcado(txt) {
+  const linhas = stripAnsi(String(txt)).replace(/\r/g, "").split("\n");
+  const out = { secoes: [], faq: [] };
+  let sec = null;
+  for (const raw of linhas) {
+    const m = raw.trim().match(/^@([A-Z0-9]+)@\s?(.*)$/);
+    if (!m) continue;
+    const k = m[1];
+    const v = m[2].trim().replace(/^["']|["']$/g, "");
+    if (k === "TITLE") out.title = v;
+    else if (k === "META") out.metaDescription = v;
+    else if (k === "H1") out.h1 = v;
+    else if (k === "INTRO") out.intro = v;
+    else if (k === "SEC") { sec = { titulo: v, paragrafos: [] }; out.secoes.push(sec); }
+    else if (k === "P") { if (!sec) { sec = { titulo: "", paragrafos: [] }; out.secoes.push(sec); } if (v) sec.paragrafos.push(v); }
+    else if (k === "FAQ") { const i = v.indexOf("::"); if (i > 0) out.faq.push({ q: v.slice(0, i).trim(), a: v.slice(i + 2).trim() }); }
   }
-  if (!bloco) throw new Error("resposta sem JSON reconhecível");
-  return JSON.parse(bloco.trim());
+  if (!out.h1 && !out.intro && out.secoes.length === 0 && out.faq.length === 0) {
+    throw new Error("saída da IA sem conteúdo reconhecível (verifique o formato @MARCAS@)");
+  }
+  return out;
 }
 
 // ---- provedor 1: Kiro CLI headless ----
@@ -107,10 +113,10 @@ function chamarKiroCli(cfg, prompt) {
   );
   if (r.error) throw new Error("falha ao executar " + cfg.kiroBin + ": " + r.error.message);
   if (r.status !== 0) throw new Error("kiro-cli status " + r.status + " " + (r.stderr || "").slice(0, 200));
-  return extrairJson(r.stdout || "");
+  return parseMarcado(r.stdout || "");
 }
 
-// ---- provedor 2: HTTP Anthropic-compatible (9router) ----
+// ---- provedor 2: HTTP Anthropic-compatible ----
 async function chamarAnthropicHttp(cfg, prompt) {
   const url = cfg.baseUrl.replace(/\/+$/, "") + "/messages";
   const resp = await fetch(url, {
@@ -128,7 +134,7 @@ async function chamarAnthropicHttp(cfg, prompt) {
   const txt = Array.isArray(data.content)
     ? data.content.map((c) => c.text || "").join("")
     : data.choices?.[0]?.message?.content || "";
-  return extrairJson(txt);
+  return parseMarcado(txt);
 }
 
 // ---- merge: determinístico como base, IA sobrescreve ----
@@ -138,14 +144,10 @@ function mesclar(base, ia) {
   if (ia.metaDescription) out.metaDescription = ia.metaDescription.slice(0, 158);
   if (ia.h1) out.h1 = ia.h1;
   if (ia.intro) out.intro = ia.intro;
-  if (Array.isArray(ia.secoes) && ia.secoes.length) {
-    out.secoes = ia.secoes
-      .filter((s) => s && s.titulo && Array.isArray(s.paragrafos))
-      .map((s) => ({ titulo: s.titulo, paragrafos: s.paragrafos.filter(Boolean) }));
-  }
-  if (Array.isArray(ia.faq) && ia.faq.length) {
-    out.faq = ia.faq.filter((f) => f && f.q && f.a).map((f) => ({ q: f.q, a: f.a }));
-  }
+  const secoes = (ia.secoes || []).filter((s) => s.titulo && s.paragrafos && s.paragrafos.length);
+  if (secoes.length) out.secoes = secoes;
+  const faq = (ia.faq || []).filter((f) => f.q && f.a);
+  if (faq.length) out.faq = faq;
   return out;
 }
 
