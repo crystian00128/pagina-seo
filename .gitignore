@@ -5,3 +5,5 @@ node_modules/
 .env.local
 data/cache/
 config/ia.local.json
+
+dist/

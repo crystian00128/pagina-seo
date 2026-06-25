@@ -34,8 +34,8 @@
   "url": "https://quorumengenharia.com.br",
   "anoFundacao": 2018,
   "marca": {
-    "logoHorizontal": "/assets/logo-horizontal.png",
-    "logoMark": "/assets/logo-mark.png"
+    "logoHorizontal": "/assets/logo-horizontal.webp",
+    "logoMark": "/assets/logo-mark.webp"
   },
   "cor": {
     "primaria": "#001830",
@@ -48,20 +48,20 @@
     "borda": "#e2e9f3"
   },
   "imagens": {
-    "hero": "/assets/img/galpao-1.jpg",
-    "heroAlt": "/assets/img/casa-1.jpg",
-    "sobre": "/assets/img/casa-3.jpg",
-    "cta": "/assets/img/galpao-2.jpg"
+    "hero": "/assets/img/galpao-1.webp",
+    "heroAlt": "/assets/img/casa-1.webp",
+    "sobre": "/assets/img/casa-3.webp",
+    "cta": "/assets/img/galpao-2.webp"
   },
   "galeria": [
-    { "src": "/assets/img/casa-1.jpg", "titulo": "Construção residencial", "categoria": "Obra residencial" },
-    { "src": "/assets/img/galpao-1.jpg", "titulo": "Estrutura metálica", "categoria": "Galpão / estrutura" },
-    { "src": "/assets/img/casa-4.jpg", "titulo": "Casa térrea 165m²", "categoria": "Obra residencial" },
-    { "src": "/assets/img/galpao-2.jpg", "titulo": "Cobertura metálica", "categoria": "Galpão / estrutura" },
-    { "src": "/assets/img/showroom-1.jpg", "titulo": "Acabamento de interiores", "categoria": "Obra comercial" },
-    { "src": "/assets/img/casa-5.jpg", "titulo": "Obra em execução", "categoria": "Obra residencial" },
-    { "src": "/assets/img/galpao-3.jpg", "titulo": "Montagem de estrutura", "categoria": "Galpão / estrutura" },
-    { "src": "/assets/img/showroom-2.jpg", "titulo": "Espaço comercial", "categoria": "Obra comercial" },
-    { "src": "/assets/img/casa-6.jpg", "titulo": "Projeto residencial entregue", "categoria": "Obra residencial" }
+    { "src": "/assets/img/casa-1.webp", "titulo": "Construção residencial", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-1.webp", "titulo": "Estrutura metálica", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/casa-4.webp", "titulo": "Casa térrea 165m²", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-2.webp", "titulo": "Cobertura metálica", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/showroom-1.webp", "titulo": "Acabamento de interiores", "categoria": "Obra comercial" },
+    { "src": "/assets/img/casa-5.webp", "titulo": "Obra em execução", "categoria": "Obra residencial" },
+    { "src": "/assets/img/galpao-3.webp", "titulo": "Montagem de estrutura", "categoria": "Galpão / estrutura" },
+    { "src": "/assets/img/showroom-2.webp", "titulo": "Espaço comercial", "categoria": "Obra comercial" },
+    { "src": "/assets/img/casa-6.webp", "titulo": "Projeto residencial entregue", "categoria": "Obra residencial" }
   ]
 }

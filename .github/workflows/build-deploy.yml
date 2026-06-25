@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       limite:
-        description: "Quantas páginas usam IA (0 = TODAS as 308). Comece com 8 para testar barato."
+        description: "Quantas páginas usam IA (0 = TODAS as 308). Use 8 para um teste barato."
         required: false
-        default: "8"
+        default: "0"
       modelo:
         description: "Modelo do Kiro (ex: claude-opus-4.6, claude-sonnet-4.5, claude-haiku-4.5)"
         required: false
@@ -64,8 +64,8 @@ jobs:
         env:
           IA_PROVIDER: kiro-cli
           KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
-          # Em push automático usa 8 (barato). Em run manual usa o valor escolhido.
-          IA_LIMITE: ${{ github.event.inputs.limite || '8' }}
+          # 0 = TODAS as páginas usam IA. O cache evita repagar páginas já geradas.
+          IA_LIMITE: ${{ github.event.inputs.limite || '0' }}
 
       - name: Publicar no Netlify (produção)
         run: npx --yes netlify-cli deploy --dir=dist --prod --message "Deploy via GitHub Actions (IA)"
